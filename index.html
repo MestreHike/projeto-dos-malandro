@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Perfumaria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <section class="hero">
+    <h1 id="hero-titulo">[Nome da Perfumaria]</h1>
+    <p id="hero-texto">Fragrâncias artesanais criadas com ingredientes selecionados para quem valoriza o que é único. Cada perfume conta uma história.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver fragrâncias</button>
+      <button class="btn btn-outline" onclick="location.href='sobre.html'">Sobre nós</button>
+    </div>
+  </section>
+
+  <main id="catalogo">
+    <div class="page-title">
+      <h1>Nossas Fragrâncias</h1>
+      <p id="catalogo-subtitulo">Perfumes artesanais criados com ingredientes selecionados</p>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <div class="empty-state"><div class="icon">🌸</div><h3>Carregando...</h3></div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    initCatalog();
+    // Aplica conteúdo editável do admin
+    const _c = storage.get("site_content") || {};
+    if (_c.hero_titulo)         document.getElementById("hero-titulo").textContent        = _c.hero_titulo;
+    if (_c.hero_texto)          document.getElementById("hero-texto").textContent         = _c.hero_texto;
+    if (_c.catalogo_subtitulo)  document.getElementById("catalogo-subtitulo").textContent = _c.catalogo_subtitulo;
+  </script>
+</body>
+</html>

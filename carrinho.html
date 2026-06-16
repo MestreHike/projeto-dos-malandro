@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho — Parfum</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header></header>
+
+  <main style="max-width:760px">
+    <div class="page-title" style="text-align:left">
+      <h1 style="font-size:1.5rem">Seu Carrinho</h1>
+    </div>
+
+    <div id="cart-empty" class="empty-state" style="display:none">
+      <div class="icon">🛒</div>
+      <h3>Carrinho vazio</h3>
+      <p style="margin-bottom:1.5rem">Adicione fragrâncias ao carrinho para continuar.</p>
+      <button class="btn btn-gold" onclick="location.href='index.html'">Ver catálogo</button>
+    </div>
+
+    <div id="cart-summary">
+      <div class="cart-items" id="cart-items"></div>
+
+      <form id="delivery-form">
+        <div class="form-section">
+          <h3>Dados de Entrega</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo</label>
+              <input type="text" name="nome" required placeholder="Seu nome">
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp</label>
+              <input type="tel" name="telefone" required placeholder="(11) 99999-0000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CEP</label>
+              <input type="text" name="cep" required placeholder="00000-000" maxlength="9">
+            </div>
+            <div class="form-group">
+              <label>Bairro</label>
+              <input type="text" name="bairro" required placeholder="Seu bairro">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rua / Avenida</label>
+              <input type="text" name="rua" required placeholder="Nome da rua">
+            </div>
+            <div class="form-group" style="max-width:120px">
+              <label>Número</label>
+              <input type="text" name="numero" required placeholder="123">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Complemento <span style="color:var(--text-muted)">(opcional)</span></label>
+              <input type="text" name="complemento" placeholder="Apto, bloco...">
+            </div>
+            <div class="form-group">
+              <label>Cidade</label>
+              <input type="text" name="cidade" required placeholder="Sua cidade">
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="cart-summary" style="margin-top:1.5rem">
+        <h3>Resumo do Pedido</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">—</span></div>
+        <div class="summary-row"><span>Frete</span><span id="frete">—</span></div>
+        <div class="summary-total"><span>Total</span><strong id="total">—</strong></div>
+        <button class="btn btn-gold" style="width:100%;margin-top:1.2rem;font-size:1rem;padding:0.9rem" onclick="finalizarPedido()">
+          Ir para pagamento →
+        </button>
+        <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:0.8rem">Frete grátis acima de R$ 150,00</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+  <script>initCart();</script>
+</body>
+</html>

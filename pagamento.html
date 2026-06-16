@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento Pix — Parfum</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Parfum <span>Perfumaria Artesanal</span></div>
+    <button class="cart-btn" onclick="location.href='carrinho.html'">
+      🛒 Carrinho <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <main style="max-width:500px">
+    <div class="page-title">
+      <h1>Pagamento</h1>
+      <p>Realize o Pix no valor abaixo e clique em confirmar</p>
+    </div>
+
+    <div class="pix-box">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">⚡</div>
+      <h2>Pagamento via Pix</h2>
+      <div class="pix-amount" id="pix-amount">R$ 0,00</div>
+
+      <div class="pix-instructions">
+        Abra o app do seu banco, vá em <strong>Pix → Pagar</strong> e use a chave abaixo:
+      </div>
+
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem">Chave Pix</div>
+      <div class="pix-key-box" id="pix-key">—</div>
+
+      <div style="font-size:0.8rem;color:var(--text-muted);margin:1rem 0 0.3rem">Endereço de entrega</div>
+      <div style="font-size:0.85rem;color:var(--text);line-height:1.5;margin-bottom:1.5rem" id="pix-addr">—</div>
+
+      <button class="btn btn-success" style="width:100%;padding:0.9rem;font-size:1rem" id="confirm-payment-btn">
+        ✓ Já realizei o pagamento
+      </button>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.8rem">
+        Seu pedido será processado assim que confirmarmos o recebimento do Pix.
+      </p>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem">
+      <a href="carrinho.html" style="color:var(--text-muted);font-size:0.85rem">← Voltar ao carrinho</a>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/components.js"></script>
+  <script>initPayment();</script>
+</body>
+</html>

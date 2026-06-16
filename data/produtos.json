@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nome": "Oud Noir",
+    "descricao": "Uma fragrância intensa e misteriosa com notas de madeira de oud, âmbar e baunilha. Longa duração.",
+    "notas": "Topo: bergamota, cardamomo | Coração: oud, rosa | Base: âmbar, baunilha, almíscar",
+    "preco": 89.90,
+    "foto": "https://images.unsplash.com/photo-1541643600914-78b084683702?w=400&q=80",
+    "disponivel": true,
+    "ml": 50
+  },
+  {
+    "id": 2,
+    "nome": "Fleur Dorée",
+    "descricao": "Floral elegante com notas de jasmim, ylang-ylang e um toque de sândalo. Feminino e sofisticado.",
+    "notas": "Topo: pêssego, bergamota | Coração: jasmim, ylang-ylang | Base: sândalo, almíscar branco",
+    "preco": 74.90,
+    "foto": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&q=80",
+    "disponivel": true,
+    "ml": 50
+  },
+  {
+    "id": 3,
+    "nome": "Brume Océane",
+    "descricao": "Aquático e fresco, traz a sensação do mar com notas de ozônio, cedro e almíscar limpo.",
+    "notas": "Topo: limão siciliano, ozônio | Coração: iris, cedro | Base: almíscar, madeira branca",
+    "preco": 64.90,
+    "foto": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&q=80",
+    "disponivel": true,
+    "ml": 30
+  }
+]

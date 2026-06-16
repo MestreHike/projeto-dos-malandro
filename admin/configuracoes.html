@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Configurações</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:56px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <span style="color:var(--gold);font-size:1rem;letter-spacing:.1em">Painel Admin</span>
+      <a href="../index.html" target="_blank" style="font-size:0.78rem;color:var(--text-muted);font-family:sans-serif">↗ Ver loja</a>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="adminLogout()">Sair</button>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-section">Loja</div>
+      <a href="index.html"><span class="icon">📦</span> Produtos</a>
+      <a href="../pedidos-admin.html"><span class="icon">🛒</span> Pedidos</a>
+      <div class="sidebar-section">Site</div>
+      <a href="configuracoes.html" class="active"><span class="icon">⚙️</span> Configurações</a>
+      <a href="conteudo.html"><span class="icon">✏️</span> Conteúdo</a>
+      <a href="bugs.html"><span class="icon">🐛</span> Monitor de Bugs</a>
+    </aside>
+
+    <div class="admin-content" style="max-width:760px">
+      <h2 style="font-size:1.2rem;margin-bottom:0.3rem">Configurações do Site</h2>
+      <p style="color:var(--text-muted);font-size:0.82rem;font-family:sans-serif;margin-bottom:1.5rem">Alterações ficam salvas no navegador e refletem na loja imediatamente após salvar.</p>
+
+      <!-- ── APARÊNCIA ── -->
+      <div class="settings-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h3 style="margin:0">🎨 Temas</h3>
+          <button class="btn btn-gold btn-sm" onclick="showTemaForm()">+ Novo tema</button>
+        </div>
+        <div class="field-hint" style="margin-bottom:1rem">Clique em "Ativar" no tema desejado e salve as configurações para aplicar no site.</div>
+        <div id="temas-list"></div>
+
+        <!-- Formulário de criação/edição -->
+        <div id="tema-form" style="display:none;margin-top:1.4rem;border-top:1px solid var(--border);padding-top:1.4rem">
+          <h4 id="tema-form-titulo" style="margin-bottom:1rem;font-size:0.95rem;color:var(--gold)">Novo tema</h4>
+          <input type="hidden" id="tema-form-id">
+          <div class="form-group">
+            <label>Nome do tema</label>
+            <input type="text" id="tema-nome" placeholder="Ex: Natal, Verão 2025, Dia das Mães..." oninput="updateTemaPreview()">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cor de destaque</label>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="color" id="tema-accent" value="#c9a96e" oninput="syncTemaHex('accent')"
+                       style="width:44px;height:36px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);cursor:pointer;padding:2px;flex-shrink:0">
+                <input type="text" id="tema-accent-hex" value="#c9a96e" oninput="syncTemaColor('accent')"
+                       placeholder="#c9a96e" style="flex:1;font-family:monospace;font-size:0.88rem">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Cor de fundo</label>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="color" id="tema-bg" value="#0d0d0d" oninput="syncTemaHex('bg')"
+                       style="width:44px;height:36px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);cursor:pointer;padding:2px;flex-shrink:0">
+                <input type="text" id="tema-bg-hex" value="#0d0d0d" oninput="syncTemaColor('bg')"
+                       placeholder="#0d0d0d" style="flex:1;font-family:monospace;font-size:0.88rem">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Cor do texto</label>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <input type="color" id="tema-text" value="#f0ece4" oninput="syncTemaHex('text')"
+                       style="width:44px;height:36px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);cursor:pointer;padding:2px;flex-shrink:0">
+                <input type="text" id="tema-text-hex" value="#f0ece4" oninput="syncTemaColor('text')"
+                       placeholder="#f0ece4" style="flex:1;font-family:monospace;font-size:0.88rem">
+              </div>
+            </div>
+          </div>
+          <!-- Preview do tema -->
+          <div id="tema-preview" style="border-radius:10px;padding:1rem 1.2rem;margin:0.8rem 0;display:flex;align-items:center;gap:0.8rem;border:1px solid var(--border);transition:background .2s,border-color .2s">
+            <span id="tema-preview-dot" style="width:20px;height:20px;border-radius:50%;flex-shrink:0;transition:background .2s"></span>
+            <div style="flex:1">
+              <div id="tema-preview-name" style="font-size:0.9rem;font-weight:bold;transition:color .2s">Nome do tema</div>
+              <div id="tema-preview-sub" style="font-size:0.72rem;font-family:sans-serif;margin-top:0.15rem;transition:color .2s">Destaque · Fundo · Texto</div>
+            </div>
+            <span id="tema-preview-accent" style="padding:0.25rem 0.7rem;border-radius:5px;font-size:0.72rem;font-family:sans-serif;font-weight:bold;transition:background .2s,color .2s">Destaque</span>
+          </div>
+          <div class="field-hint" style="margin-bottom:1rem">As demais cores (cards, texto secundário, bordas) são derivadas automaticamente a partir das três escolhidas.</div>
+          <div style="display:flex;gap:0.8rem">
+            <button class="btn btn-gold" onclick="salvarNovoTema()">Salvar tema</button>
+            <button class="btn btn-outline" onclick="cancelarTemaForm()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>🔤 Fonte do Site</h3>
+        <div class="form-group">
+          <label>Escolha a tipografia</label>
+          <select id="cfg_fonte" onchange="aplicarFontePreview(this.value)">
+            <option value="georgia">Georgia — Clássico e elegante (padrão)</option>
+            <option value="playfair">Playfair Display — Sofisticado e serif</option>
+            <option value="cormorant">Cormorant Garamond — Luxo e leveza</option>
+            <option value="montserrat">Montserrat — Moderno e clean</option>
+          </select>
+          <div class="fonte-preview" id="fonte-preview">Fragrâncias que contam histórias únicas.</div>
+        </div>
+      </div>
+
+      <!-- ── IDENTIDADE ── -->
+      <div class="settings-section">
+        <h3>🏪 Identidade</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome da perfumaria</label>
+            <input type="text" id="cfg_nome" placeholder="[Nome da Perfumaria]">
+          </div>
+          <div class="form-group">
+            <label>Slogan / tagline</label>
+            <input type="text" id="cfg_tagline" placeholder="Fragrâncias artesanais únicas">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Logo — URL da imagem <span style="color:var(--text-muted);font-size:0.78rem">(deixe vazio para usar texto)</span></label>
+          <div class="img-preview-row">
+            <input type="url" id="cfg_logo_url" placeholder="https://sua-imagem.com/logo.png">
+          </div>
+          <div id="preview_logo"></div>
+          <div class="field-hint">PNG ou SVG com fundo transparente. Altura recomendada: 40–60px.</div>
+        </div>
+        <div class="form-group">
+          <label>Favicon — URL do ícone da aba</label>
+          <input type="url" id="cfg_favicon_url" placeholder="https://sua-imagem.com/favicon.ico">
+          <div id="preview_favicon"></div>
+        </div>
+      </div>
+
+      <!-- ── BANNER ── -->
+      <div class="settings-section">
+        <h3>🖼️ Banner Principal (Hero)</h3>
+        <div class="form-group">
+          <label>Imagem de fundo do banner <span style="color:var(--text-muted);font-size:0.78rem">(opcional)</span></label>
+          <input type="url" id="cfg_hero_bg_url" placeholder="https://sua-imagem.com/banner.jpg">
+          <div id="preview_hero_bg"></div>
+          <div class="field-hint">Imagem larga (mínimo 1200×500px). Será sobreposta por um gradiente escuro para manter legibilidade.</div>
+        </div>
+      </div>
+
+      <!-- ── CONTATO ── -->
+      <div class="settings-section">
+        <h3>📞 Contato & Localização</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>WhatsApp (exibição)</label>
+            <input type="text" id="cfg_whatsapp" placeholder="(11) 99999-0000">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp — URL completa <span style="color:var(--text-muted);font-size:0.78rem">(clicável no rodapé)</span></label>
+            <input type="url" id="cfg_whatsapp_url" placeholder="https://wa.me/5511999990000">
+            <div class="field-hint">Ex: wa.me/5511999990000 (55 + DDD + número)</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Instagram (exibição)</label>
+            <input type="text" id="cfg_instagram" placeholder="@suaperfumaria">
+          </div>
+          <div class="form-group">
+            <label>Instagram — URL completa</label>
+            <input type="url" id="cfg_instagram_url" placeholder="https://instagram.com/suaperfumaria">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="cfg_email" placeholder="contato@suaperfumaria.com.br">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Endereço</label>
+            <input type="text" id="cfg_endereco" placeholder="Rua Exemplo, 123 — Bairro, Cidade/UF">
+          </div>
+          <div class="form-group">
+            <label>Horário de atendimento</label>
+            <input type="text" id="cfg_horario" placeholder="Seg–Sex: 9h–18h · Sab: 9h–13h">
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LOJA ── -->
+      <div class="settings-section">
+        <h3>🛒 Configurações da Loja</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Valor mínimo para frete grátis (R$)</label>
+            <input type="number" id="cfg_frete_minimo" min="0" step="1" placeholder="150">
+            <div class="field-hint">Pedidos acima deste valor têm frete grátis.</div>
+          </div>
+          <div class="form-group">
+            <label>Valor do frete (R$)</label>
+            <input type="number" id="cfg_frete_valor" min="0" step="0.50" placeholder="15">
+            <div class="field-hint">Cobrado quando não atinge o mínimo.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Chave Pix</label>
+          <input type="text" id="cfg_pix_chave" placeholder="CPF, e-mail, telefone ou chave aleatória">
+          <div class="field-hint">Aparece na tela de pagamento para os clientes.</div>
+        </div>
+      </div>
+
+      <!-- ── SEO ── -->
+      <div class="settings-section">
+        <h3>🔍 SEO — Busca no Google</h3>
+        <div class="form-group">
+          <label>Nome do site (title)</label>
+          <input type="text" id="cfg_seo_title" placeholder="Parfum — Perfumaria Artesanal">
+          <div class="field-hint">Aparece na aba do navegador e nos resultados de busca.</div>
+        </div>
+        <div class="form-group">
+          <label>Descrição do site (meta description)</label>
+          <textarea id="cfg_seo_description" rows="2" placeholder="Fragrâncias artesanais únicas. Conheça nosso catálogo e faça seu pedido."></textarea>
+          <div class="field-hint">Texto que aparece sob o link nos resultados do Google. Ideal: 120–160 caracteres.</div>
+        </div>
+      </div>
+
+      <!-- ── SEGURANÇA ── -->
+      <div class="settings-section">
+        <h3>🔒 Segurança — Senha do Admin</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nova senha</label>
+            <input type="password" id="nova_senha" placeholder="Deixe em branco para não alterar" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label>Confirmar nova senha</label>
+            <input type="password" id="confirma_senha" placeholder="Repita a nova senha" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="field-hint" style="margin-top:-0.3rem">Senha atual padrão: <code style="color:var(--gold)">admin123</code></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;padding-bottom:2rem">
+        <button class="btn btn-gold" style="padding:0.8rem 2rem" onclick="salvarConfiguracoes()">Salvar todas as configurações</button>
+        <button class="btn btn-outline" onclick="location.reload()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    initConfiguracoes();
+
+    function aplicarFontePreview(fonte) {
+      const fontes = {
+        georgia:    "Georgia, serif",
+        playfair:   "'Playfair Display', Georgia, serif",
+        cormorant:  "'Cormorant Garamond', Georgia, serif",
+        montserrat: "'Montserrat', sans-serif",
+      };
+      const googleFonts = { playfair: "Playfair+Display", cormorant: "Cormorant+Garamond", montserrat: "Montserrat" };
+      if (googleFonts[fonte]) {
+        const id = "gfont_preview";
+        let link = document.getElementById(id);
+        if (!link) { link = document.createElement("link"); link.id = id; link.rel = "stylesheet"; document.head.appendChild(link); }
+        link.href = `https://fonts.googleapis.com/css2?family=${googleFonts[fonte]}&display=swap`;
+      }
+      const prev = document.getElementById("fonte-preview");
+      if (prev) prev.style.fontFamily = fontes[fonte] || "Georgia, serif";
+    }
+
+    // Inicializa preview de fonte
+    aplicarFontePreview(document.getElementById("cfg_fonte")?.value || "georgia");
+  </script>
+</body>
+</html>
